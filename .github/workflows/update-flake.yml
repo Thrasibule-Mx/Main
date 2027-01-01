@@ -35,6 +35,8 @@ jobs:
         uses: "cachix/install-nix-action@v30"
         with:
           nix_path: "nixpkgs=channel:release-25.05"
+          extra_nix_config: |
+            experimental-features = nix-command flakes pipe-operators
 
       - name: "Update flake.lock"
         run: "nix flake update"
